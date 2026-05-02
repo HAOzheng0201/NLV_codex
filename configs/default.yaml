@@ -1,0 +1,32 @@
+seed: 7
+
+data:
+  root: data/synthetic_vln
+  train_episodes: 800
+  val_episodes: 120
+  test_episodes: 120
+  grid_size: 12
+  obstacle_prob: 0.16
+  max_path_len: 24
+  min_path_len: 5
+  view_size: 5
+
+model:
+  vocab_min_freq: 1
+  embedding_dim: 96
+  hidden_dim: 128
+  visual_dim: 96
+  dropout: 0.1
+
+train:
+  epochs: 8
+  batch_size: 64
+  lr: 0.001
+  grad_clip: 1.0
+  device: auto
+  save_path: checkpoints/bc_policy.pt
+
+eval:
+  split: val
+  max_steps: 30
+  success_radius: 0

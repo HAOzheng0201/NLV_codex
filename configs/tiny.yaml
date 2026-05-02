@@ -1,0 +1,32 @@
+seed: 7
+
+data:
+  root: data/tiny_vln
+  train_episodes: 24
+  val_episodes: 8
+  test_episodes: 8
+  grid_size: 10
+  obstacle_prob: 0.12
+  max_path_len: 16
+  min_path_len: 4
+  view_size: 5
+
+model:
+  vocab_min_freq: 1
+  embedding_dim: 48
+  hidden_dim: 64
+  visual_dim: 48
+  dropout: 0.1
+
+train:
+  epochs: 2
+  batch_size: 16
+  lr: 0.001
+  grad_clip: 1.0
+  device: auto
+  save_path: checkpoints/tiny_bc_policy.pt
+
+eval:
+  split: val
+  max_steps: 24
+  success_radius: 0
